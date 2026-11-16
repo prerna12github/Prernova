@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prernova — Admin Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles/tokens.css">
+  <link rel="stylesheet" href="/src/styles/base.css">
+  <link rel="stylesheet" href="/src/styles/robot.css">
+  <link rel="stylesheet" href="/src/styles/components.css">
+  <link rel="stylesheet" href="/src/styles/admin.css">
+</head>
+<body>
+
+  <!-- SVG ICON SPRITE -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <defs>
+      <style>
+        symbol { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+        symbol .fill { fill:currentColor; stroke:none; }
+      </style>
+    </defs>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 20V5"/><path d="M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 13.2l2.4-7h11.2L20 13.2v4.6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 13.2h4l1.1 2.1h5.8L16 13.2h4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.2"/><path d="M15.4 15.4L20 20"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.2l1.9 6.5 6.5 1.9-6.5 1.9L12 20l-1.9-6.5L3.6 11.6l6.5-1.9z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.4M12 19v2.4M2.6 12h2.4M19 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.2A8 8 0 0 1 9.8 4 8 8 0 1 0 20 14.2z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.3L19 7"/></symbol>
+    <symbol id="i-check2" viewBox="0 0 24 24"><path d="M3.5 12.6l3.8 3.9L15.4 8"/><path d="M11 16l.4.5L20 8"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2l7 2.6v5.2c0 4.6-3.1 7.6-7 8.8-3.9-1.2-7-4.2-7-8.8V5.8z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2" class="fill"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 16.2a6 6 0 0 0 0-8.4"/><path d="M5 5a9.5 9.5 0 0 0 0 14M19 19a9.5 9.5 0 0 0 0-14"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19.5 12h-15"/><path d="M10.5 18l-6-6 6-6"/></symbol>
+  </svg>
+
+  <!-- APP BAR -->
+  <header class="appbar">
+    <a href="/admin" class="brand" title="Prernova Admin Console">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+          <rect x="5" y="4" width="10" height="20" rx="2" fill="var(--c-graphite)" />
+          <path d="M13 4 H18 C21.5 4 24 6.5 24 10 C24 13.5 21.5 16 18 16 H13 Z" fill="var(--accent-cyan)" />
+          <circle cx="13" cy="10" r="2.5" fill="#FFFFFF" />
+        </svg>
+      </span>
+      <div class="brand-info">
+        <div class="brand-name">PRERNOVA</div>
+      </div>
+      <span class="admin-pill">ADMIN CONSOLE</span>
+    </a>
+
+    <div class="appbar-right">
+      <span class="secure-note">
+        <svg class="icon icon--sm" style="color:var(--accent-cyan)"><use href="#i-shield"/></svg>
+        <span id="sessionStatus">Secure session</span>
+      </span>
+
+      <span class="divider-v"></span>
+
+      <button class="icon-btn" id="themeToggleBtn" title="Toggle dark / light theme" aria-label="Toggle theme">
+        <svg class="icon icon--sm" id="themeIcon"><use href="#i-moon"/></svg>
+      </button>
+
+      <button class="btn btn--ghost btn--sm" id="logoutBtn" style="display:none">Log out</button>
+      <a href="/" class="btn btn--secondary btn--sm">Visitor view</a>
+    </div>
+  </header>
+
+  <!-- 1. LOGIN GATE -->
+  <main class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="avatar avatar-human avatar-lg">
+        <img src="/assets/avatar-human.png" alt="Prerna Kumari Sharma" />
+        <span class="avatar-spark"><svg class="icon icon--sm"><use href="#i-spark"/></svg></span>
+      </div>
+      <h2>Prernova Command Gate</h2>
+      <p>Log in as the human owner to review visitor conversations, triage questions, and reply live.</p>
+
+      <form id="loginForm" class="login-form">
+        <label class="field-label" for="passwordInput">Admin Password</label>
+        <input
+          type="password"
+          id="passwordInput"
+          class="field-input"
+          placeholder="Enter admin password..."
+          required
+          autofocus
+        />
+        <div class="login-error" id="loginError">Incorrect password. Please try again.</div>
+        <button type="submit" class="btn btn--primary" id="loginSubmitBtn">
+          <svg class="icon icon--sm"><use href="#i-lock"/></svg> Authenticate
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- 2. ADMIN DASHBOARD -->
+  <main class="dashboard-screen" id="dashboardScreen" style="display:none">
+    <!-- Sidebar / Inbox -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <div class="inbox-title-row">
+          <div class="inbox-title">
+            <svg class="icon"><use href="#i-inbox"/></svg> Inbox
+            <span class="count-badge" id="totalConvoCount">0</span>
+          </div>
+        </div>
+
+        <div class="search">
+          <svg class="icon icon--sm"><use href="#i-search"/></svg>
+          <input type="text" id="searchInput" placeholder="Search conversations..." />
+        </div>
+
+        <div class="filter-row">
+          <button class="filter-chip is-on" data-filter="all" id="filterAll">All</button>
+          <button class="filter-chip" data-filter="unread" id="filterUnread">Unread</button>
+          <button class="filter-chip" data-filter="attention" id="filterAttention">
+            <span class="dot-y"></span>Needs you
+          </button>
+        </div>
+      </div>
+
+      <div class="convo-list" id="convoList">
+        <!-- Rendered conversation items -->
+      </div>
+    </aside>
+
+    <!-- Main Thread View -->
+    <section class="main" id="mainPanel">
+      <div class="thread-head" id="threadHead" style="display:none">
+        <div class="thread-id">
+          <button class="btn btn--ghost btn--sm mobile-back-btn" id="mobileBackBtn">
+            <svg class="icon icon--sm"><use href="#i-arrow-left"/></svg> Back
+          </button>
+          <div class="avatar avatar-initials" id="activeVisitorAvatar">V</div>
+          <div class="meta">
+            <span class="name" id="activeVisitorName">Visitor</span>
+            <span class="sub" id="activeConvoId">conv_00000000</span>
+          </div>
+        </div>
+
+        <div class="thread-actions">
+          <div class="attn-flag" id="threadAttnFlag" style="display:none">
+            <svg class="icon icon--sm"><use href="#i-spark"/></svg> Needs you
+          </div>
+          <button class="btn btn--ghost btn--sm" id="resolveBtn" style="display:none">
+            <svg class="icon icon--sm"><use href="#i-check"/></svg> Mark resolved
+          </button>
+        </div>
+      </div>
+
+      <!-- Thread Messages -->
+      <div class="thread" id="threadScroll">
+        <div class="empty-thread-state" id="emptyThreadState">
+          <svg class="icon" style="width:48px;height:48px;opacity:0.3"><use href="#i-inbox"/></svg>
+          <p>Select a conversation from the sidebar to inspect messages and reply.</p>
+        </div>
+
+        <div class="thread-inner" id="threadInner" style="display:none">
+          <!-- Rendered messages -->
+        </div>
+      </div>
+
+      <!-- Admin Composer -->
+      <div class="admin-composer-dock" id="adminComposerDock" style="display:none">
+        <div class="admin-composer-wrap">
+          <div class="posting-as">
+            <div class="avatar avatar-human avatar-sm">
+              <img src="/assets/avatar-human.png" alt="Owner" />
+            </div>
+            <span>Posting as <strong><span id="ownerPostingName">Prerna Kumari Sharma</span> (live)</strong> — visitor sees your photo</span>
+          </div>
+
+          <form id="adminReplyForm" class="composer">
+            <textarea
+              id="adminReplyInput"
+              class="composer-textarea"
+              rows="2"
+              placeholder="Type your reply as the human owner..."
+              required
+            ></textarea>
+            <button type="submit" class="btn btn--primary" id="adminSendBtn" title="Send reply">
+              <svg class="icon"><use href="#i-send"/></svg> Reply
+            </button>
+          </form>
+
+          <div class="kbd-hints">
+            <span class="h"><kbd class="kbd">Enter</kbd> sends</span>
+            <span class="h"><kbd class="kbd">Shift</kbd>+<kbd class="kbd">Enter</kbd> newline</span>
+            <span class="h"><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> switch conversation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/admin.ts"></script>
+</body>
+</html>

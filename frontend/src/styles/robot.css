@@ -1,0 +1,142 @@
+/* ==========================================================================
+   PRERNOVA ROBOT AVATAR STYLES & ANIMATIONS
+   Friendly Futuristic Robotics Identity
+   ========================================================================== */
+
+.prernova-robot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  user-select: none;
+  flex: none;
+}
+
+/* Size Variants */
+.prernova-robot--sm {
+  width: 32px;
+  height: 32px;
+}
+
+.prernova-robot--md {
+  width: 44px;
+  height: 44px;
+}
+
+.prernova-robot--lg {
+  width: 80px;
+  height: 80px;
+}
+
+.prernova-robot svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Outer Shell & Materials */
+.robot-shell {
+  fill: var(--robot-shell-white);
+  stroke: var(--robot-panel-metal);
+  stroke-width: 1.5;
+  transition: fill var(--dur-normal) var(--ease-standard);
+}
+
+.robot-side-panel {
+  fill: var(--robot-panel-metal);
+}
+
+.robot-seam {
+  stroke: var(--robot-panel-metal);
+  stroke-width: 1;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+
+.robot-visor {
+  fill: var(--robot-visor);
+  stroke: var(--border-subtle);
+  stroke-width: 1.2;
+}
+
+/* Expressive LED Eyes */
+.robot-eye {
+  fill: var(--robot-eye-led);
+  filter: var(--robot-eye-glow);
+  transform-origin: center;
+  transition: all var(--dur-normal) var(--ease-standard);
+}
+
+/* --- ROBOT STATES --- */
+
+/* 1. IDLE STATE: Subtle eye glow & natural blinking */
+.prernova-robot[data-state="idle"] .robot-eye {
+  animation: robot-idle-blink 4.5s infinite;
+}
+
+@keyframes robot-idle-blink {
+  0%, 45%, 55%, 100% {
+    transform: scaleY(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scaleY(0.1);
+    opacity: 0.4;
+  }
+}
+
+/* 2. LISTENING STATE: Eyes brighten */
+.prernova-robot[data-state="listening"] .robot-eye {
+  fill: #5AE2FD;
+  filter: drop-shadow(0 0 10px rgba(54, 200, 229, 1));
+  transform: scale(1.08);
+}
+
+/* 3. THINKING STATE: Scanning animation */
+.prernova-robot[data-state="thinking"] .robot-eye-left {
+  animation: robot-thinking-scan 1.2s infinite ease-in-out;
+}
+.prernova-robot[data-state="thinking"] .robot-eye-right {
+  animation: robot-thinking-scan 1.2s infinite ease-in-out 0.15s;
+}
+
+@keyframes robot-thinking-scan {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(-2px);
+    opacity: 1;
+    filter: drop-shadow(0 0 10px rgba(54, 200, 229, 1));
+  }
+}
+
+/* 4. RESPONDING STATE: Gentle breathing pulse */
+.prernova-robot[data-state="responding"] .robot-eye {
+  animation: robot-talking-pulse 1.8s infinite ease-in-out;
+}
+
+@keyframes robot-talking-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+    filter: drop-shadow(0 0 10px rgba(54, 200, 229, 1));
+  }
+}
+
+/* 5. SUCCESS STATE: Mint indicator */
+.prernova-robot[data-state="success"] .robot-eye {
+  fill: var(--c-signal-mint);
+  filter: drop-shadow(0 0 10px rgba(102, 201, 171, 0.95));
+}
+
+/* 6. ERROR STATE: Restrained amber indicator */
+.prernova-robot[data-state="error"] .robot-eye {
+  fill: var(--c-amber-alert);
+  filter: drop-shadow(0 0 8px rgba(242, 153, 74, 0.9));
+}

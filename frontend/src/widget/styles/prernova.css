@@ -1,0 +1,819 @@
+/* ============================================================================
+   PRERNOVA EMBEDDABLE DESIGN SYSTEM
+   Warm Organic Companion Identity × Portfolio Complementary Theme
+   Prefix: .pnova-*
+   ============================================================================ */
+
+.pnova-scope {
+  /* --- Warm Portfolio-Aligned Palette --- */
+  --pnova-warm-cream: #FFFDF9;
+  --pnova-warm-ivory: #FDFBF7;
+  --pnova-warm-surface: #FFFFFF;
+  --pnova-warm-bg-subtle: #F9F5EE;
+  --pnova-warm-bg-sunken: #F2EBE0;
+
+  /* --- Borders --- */
+  --pnova-border-light: #F0E6D8;
+  --pnova-border-subtle: #E5D7C5;
+  --pnova-border-strong: #D5C2AB;
+
+  /* --- Warm Accents & Signature Shades --- */
+  --pnova-burgundy: #B11F4B;
+  --pnova-burgundy-soft: rgba(177, 31, 75, 0.1);
+  --pnova-burgundy-glow: rgba(177, 31, 75, 0.25);
+  --pnova-dusty-pink: #E892A2;
+  --pnova-blush-pink: #F28B9F;
+  --pnova-muted-peach: #F7D8BA;
+  --pnova-signal-mint: #48B896;
+  --pnova-signal-mint-soft: rgba(72, 184, 150, 0.15);
+  --pnova-amber-alert: #E88338;
+  --pnova-amber-soft: rgba(232, 131, 56, 0.15);
+
+  /* --- Restrained Cyan (Only for precise eye spark & technical indicator) --- */
+  --pnova-electric-cyan: #26BFD8;
+  --pnova-cyan-soft: rgba(38, 191, 216, 0.12);
+
+  /* --- Deep Warm Graphite / Espresso Neutrals --- */
+  --pnova-deep-espresso: #221B24;
+  --pnova-text-primary: #2B2129;
+  --pnova-text-secondary: #574B54;
+  --pnova-text-muted: #7E707A;
+  --pnova-text-faint: #A89CA4;
+  --pnova-text-inverse: #FFFFFF;
+
+  /* --- Typography Families --- */
+  --pnova-font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --pnova-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --pnova-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* --- Shadows & Elevations --- */
+  --pnova-shadow-sm: 0 1px 3px rgba(34, 27, 36, 0.05);
+  --pnova-shadow-md: 0 4px 16px rgba(34, 27, 36, 0.07), 0 1px 3px rgba(34, 27, 36, 0.03);
+  --pnova-shadow-lg: 0 16px 40px rgba(34, 27, 36, 0.12), 0 4px 10px rgba(34, 27, 36, 0.04);
+  --pnova-shadow-launcher: 0 8px 26px rgba(177, 31, 75, 0.16), 0 3px 8px rgba(34, 27, 36, 0.08);
+
+  /* --- Radii --- */
+  --pnova-radius-xs: 4px;
+  --pnova-radius-sm: 8px;
+  --pnova-radius-md: 12px;
+  --pnova-radius-lg: 18px;
+  --pnova-radius-xl: 24px;
+  --pnova-radius-pill: 9999px;
+
+  /* --- Transitions --- */
+  --pnova-dur-fast: 0.15s;
+  --pnova-dur-normal: 0.24s;
+  --pnova-dur-slow: 0.36s;
+  --pnova-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --pnova-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  font-family: var(--pnova-font-sans);
+  color: var(--pnova-text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================================
+   ROBOT AVATAR & EXPRESSION SYSTEM
+   ============================================================================ */
+
+.pnova-robot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  user-select: none;
+  flex: none;
+}
+
+.pnova-robot svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.pnova-robot--sm { width: 32px; height: 32px; }
+.pnova-robot--md { width: 46px; height: 46px; }
+.pnova-robot--lg { width: 80px; height: 80px; }
+.pnova-robot--xl { width: 110px; height: 110px; }
+
+/* Flower Antenna Idle Sway */
+.pnova-robot .robot-antenna-flower {
+  transform-origin: 50px 8px;
+  transition: transform var(--pnova-dur-normal) var(--pnova-ease);
+}
+
+.pnova-robot[data-state="idle"] .robot-antenna-flower {
+  animation: pnova-flower-sway 3.6s infinite ease-in-out;
+}
+
+@keyframes pnova-flower-sway {
+  0%, 100% { transform: translate(50px, 7px) rotate(0deg); }
+  35% { transform: translate(50px, 7px) rotate(4deg); }
+  70% { transform: translate(50px, 7px) rotate(-4deg); }
+}
+
+/* Eyes Base & Animation States */
+.pnova-robot .robot-eye {
+  fill: #3CE0FF;
+  filter: drop-shadow(0 0 5px rgba(60, 224, 255, 0.95));
+  transform-origin: center;
+  transition: all var(--pnova-dur-normal) var(--pnova-ease);
+}
+
+.pnova-robot .robot-eye-sparkle {
+  transition: opacity var(--pnova-dur-fast) var(--pnova-ease);
+}
+
+/* Blush Cheeks */
+.pnova-robot .robot-blush {
+  transition: all var(--pnova-dur-normal) var(--pnova-ease);
+}
+
+/* 1. IDLE STATE: Gentle blinking with cute warm eye shimmer */
+.pnova-robot[data-state="idle"] .robot-eye {
+  animation: pnova-idle-cute-blink 4.2s infinite;
+}
+
+@keyframes pnova-idle-cute-blink {
+  0%, 46%, 54%, 100% {
+    transform: scaleY(1);
+    opacity: 0.96;
+    filter: drop-shadow(0 0 5px rgba(60, 224, 255, 0.95));
+  }
+  50% {
+    transform: scaleY(0.12);
+    opacity: 0.35;
+    filter: drop-shadow(0 0 2px rgba(60, 224, 255, 0.4));
+  }
+}
+
+/* 2. LISTENING STATE: Wide inquisitive eyes + bright blush */
+.pnova-robot[data-state="listening"] .robot-eye {
+  transform: scale(1.15);
+  fill: #73ECFF;
+  filter: drop-shadow(0 0 8px rgba(60, 224, 255, 1));
+}
+
+.pnova-robot[data-state="listening"] .robot-blush {
+  opacity: 1;
+  transform: scale(1.2);
+  transform-origin: center;
+}
+
+.pnova-robot[data-state="listening"] .robot-antenna-flower {
+  animation: pnova-flower-alert 1.2s infinite ease-in-out;
+}
+
+@keyframes pnova-flower-alert {
+  0%, 100% { transform: translate(50px, 7px) scale(1); }
+  50% { transform: translate(50px, 7px) scale(1.15) rotate(6deg); }
+}
+
+/* 3. THINKING STATE: Playful alternating scanning twinkle */
+.pnova-robot[data-state="thinking"] .robot-eye-left {
+  animation: pnova-think-left 1.1s infinite ease-in-out;
+}
+
+.pnova-robot[data-state="thinking"] .robot-eye-right {
+  animation: pnova-think-right 1.1s infinite ease-in-out;
+}
+
+@keyframes pnova-think-left {
+  0%, 100% { transform: translateY(0); opacity: 0.7; }
+  50% { transform: translateY(-3px); opacity: 1; filter: drop-shadow(0 0 8px #3CE0FF); }
+}
+
+@keyframes pnova-think-right {
+  0%, 100% { transform: translateY(-3px); opacity: 1; filter: drop-shadow(0 0 8px #3CE0FF); }
+  50% { transform: translateY(0); opacity: 0.7; }
+}
+
+.pnova-robot[data-state="thinking"] .robot-mouth {
+  transform: translateY(-1px);
+}
+
+/* 4. RESPONDING STATE: Cheerful pulsing eyes + happy antenna bob */
+.pnova-robot[data-state="responding"] .robot-eye {
+  animation: pnova-respond-pulse 1.6s infinite ease-in-out;
+}
+
+@keyframes pnova-respond-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.92;
+    filter: drop-shadow(0 0 5px rgba(60, 224, 255, 0.9));
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+    filter: drop-shadow(0 0 10px rgba(60, 224, 255, 1));
+  }
+}
+
+.pnova-robot[data-state="responding"] .robot-antenna-flower {
+  animation: pnova-flower-sway 1.8s infinite ease-in-out;
+}
+
+/* 5. SUCCESS STATE: Signal mint joyful arches */
+.pnova-robot[data-state="success"] .robot-eye {
+  fill: var(--pnova-signal-mint);
+  filter: drop-shadow(0 0 8px rgba(72, 184, 150, 0.95));
+}
+
+.pnova-robot[data-state="success"] .robot-blush {
+  fill: #F492A6;
+  opacity: 1;
+}
+
+/* 6. ERROR STATE: Soft apologetic amber blush */
+.pnova-robot[data-state="error"] .robot-eye {
+  fill: var(--pnova-amber-alert);
+  filter: drop-shadow(0 0 7px rgba(232, 131, 56, 0.9));
+}
+
+.pnova-robot[data-state="error"] .robot-mouth {
+  stroke: #E88338;
+  transform: scaleY(-0.7) translateY(4px);
+  transform-origin: 50px 56px;
+}
+
+/* ============================================================================
+   FLOATING LAUNCHER POD
+   ============================================================================ */
+
+.pnova-widget-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.pnova-widget-container * {
+  box-sizing: border-box;
+}
+
+.pnova-launcher-btn {
+  pointer-events: auto;
+  position: relative;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: #FFFDF9;
+  border: 1.5px solid var(--pnova-border-subtle);
+  box-shadow: var(--pnova-shadow-launcher);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+  transition: all var(--pnova-dur-normal) var(--pnova-ease);
+  animation: pnova-pod-float 4s infinite ease-in-out;
+}
+
+@keyframes pnova-pod-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.pnova-launcher-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  border-color: var(--pnova-burgundy);
+  box-shadow: 0 12px 30px rgba(177, 31, 75, 0.22), 0 3px 8px rgba(34, 27, 36, 0.1);
+}
+
+.pnova-launcher-btn:focus-visible {
+  box-shadow: var(--pnova-shadow-launcher), 0 0 0 3px var(--pnova-burgundy-soft);
+}
+
+.pnova-launcher-btn.is-active {
+  background: var(--pnova-deep-espresso);
+  border-color: var(--pnova-burgundy);
+  animation: none;
+}
+
+/* Status Indicator Dot */
+.pnova-status-badge {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--pnova-signal-mint);
+  border: 2px solid #FFFDF9;
+  box-shadow: 0 0 6px rgba(72, 184, 150, 0.7);
+  animation: pnova-pulse-mint 2.4s infinite ease-in-out;
+}
+
+@keyframes pnova-pulse-mint {
+  0%, 100% { opacity: 0.85; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+/* Tooltip */
+.pnova-launcher-tooltip {
+  pointer-events: none;
+  position: absolute;
+  right: 74px;
+  white-space: nowrap;
+  background: var(--pnova-deep-espresso);
+  color: #FFFFFF;
+  padding: 6px 14px;
+  border-radius: var(--pnova-radius-pill);
+  font-family: var(--pnova-font-display);
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: var(--pnova-shadow-md);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  opacity: 0;
+  transform: translateX(6px);
+  transition: all var(--pnova-dur-fast) var(--pnova-ease);
+}
+
+.pnova-launcher-btn:hover .pnova-launcher-tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ============================================================================
+   CHAT PANEL (DESKTOP FLOATING POD)
+   ============================================================================ */
+
+.pnova-no-anim .pnova-chat-panel,
+.pnova-no-anim .pnova-welcome {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.pnova-chat-panel {
+  pointer-events: auto;
+  width: 400px;
+  height: min(600px, calc(100vh - 110px));
+  background: var(--pnova-warm-surface);
+  border: 1px solid var(--pnova-border-subtle);
+  border-radius: var(--pnova-radius-xl);
+  box-shadow: var(--pnova-shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  margin-bottom: 14px;
+  animation: pnova-panel-entrance 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: bottom right;
+}
+
+@keyframes pnova-panel-entrance {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Header */
+.pnova-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: var(--pnova-warm-cream);
+  border-bottom: 1px solid var(--pnova-border-light);
+  flex: none;
+}
+
+.pnova-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pnova-header-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.pnova-header-title {
+  font-family: var(--pnova-font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--pnova-text-primary);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.pnova-header-sub {
+  font-family: var(--pnova-font-mono);
+  font-size: 10px;
+  color: var(--pnova-burgundy);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-top: 2px;
+  font-weight: 600;
+}
+
+.pnova-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pnova-btn-icon {
+  background: transparent;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--pnova-radius-sm);
+  color: var(--pnova-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--pnova-dur-fast) var(--pnova-ease);
+}
+
+.pnova-btn-icon:hover {
+  background: var(--pnova-warm-bg-sunken);
+  color: var(--pnova-text-primary);
+}
+
+/* Conversation Body */
+.pnova-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--pnova-warm-bg-subtle);
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Welcome Card */
+.pnova-welcome {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 4px 6px;
+  animation: pnova-fade-in 0.3s ease;
+}
+
+@keyframes pnova-fade-in {
+  0% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.pnova-welcome-robot-wrap {
+  margin-bottom: 2px;
+  position: relative;
+}
+
+.pnova-welcome h3 {
+  font-family: var(--pnova-font-display);
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--pnova-text-primary);
+  letter-spacing: -0.01em;
+}
+
+.pnova-welcome p {
+  margin: 0;
+  color: var(--pnova-text-secondary);
+  font-size: 13.5px;
+  line-height: 1.5;
+  max-width: 320px;
+}
+
+/* Suggested Questions */
+.pnova-suggest-title {
+  font-family: var(--pnova-font-mono);
+  font-size: 10.5px;
+  color: var(--pnova-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 6px;
+  width: 100%;
+  text-align: left;
+}
+
+.pnova-suggest-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.pnova-suggest-item {
+  background: #FFFFFF;
+  border: 1px solid var(--pnova-border-light);
+  border-radius: var(--pnova-radius-md);
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--pnova-text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  transition: all var(--pnova-dur-fast) var(--pnova-ease);
+  box-shadow: var(--pnova-shadow-sm);
+}
+
+.pnova-suggest-item:hover {
+  border-color: var(--pnova-burgundy);
+  background: #FFFDF9;
+  box-shadow: 0 4px 12px rgba(177, 31, 75, 0.12);
+  transform: translateY(-1px);
+}
+
+.pnova-suggest-item svg {
+  color: var(--pnova-burgundy);
+  flex: none;
+}
+
+/* Chat Messages */
+.pnova-msg {
+  display: flex;
+  gap: 10px;
+  max-width: 100%;
+}
+
+.pnova-msg--visitor {
+  flex-direction: row-reverse;
+  margin-left: auto;
+}
+
+.pnova-msg-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: calc(100% - 46px);
+}
+
+.pnova-msg--visitor .pnova-msg-content {
+  align-items: flex-end;
+}
+
+.pnova-bubble {
+  padding: 10px 14px;
+  border-radius: var(--pnova-radius-lg);
+  font-size: 13.5px;
+  line-height: 1.55;
+  border: 1px solid transparent;
+  word-break: break-word;
+}
+
+.pnova-msg--visitor .pnova-bubble {
+  background: var(--pnova-burgundy);
+  color: #FFFFFF;
+  border-bottom-right-radius: var(--pnova-radius-xs);
+  box-shadow: 0 2px 8px rgba(177, 31, 75, 0.18);
+}
+
+.pnova-msg--avatar .pnova-bubble {
+  background: #FFFFFF;
+  border-color: var(--pnova-border-light);
+  color: var(--pnova-text-primary);
+  border-bottom-left-radius: var(--pnova-radius-xs);
+  box-shadow: var(--pnova-shadow-sm);
+}
+
+.pnova-visitor-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--pnova-burgundy-soft);
+  color: var(--pnova-burgundy);
+  font-family: var(--pnova-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+/* Typing Indicator */
+.pnova-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--pnova-font-mono);
+  font-size: 11.5px;
+  color: var(--pnova-text-muted);
+}
+
+.pnova-typing-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.pnova-typing-dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--pnova-burgundy);
+  animation: pnova-dot-pulse 1.2s infinite ease-in-out;
+}
+
+.pnova-typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.pnova-typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes pnova-dot-pulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+/* Composer */
+.pnova-composer-dock {
+  background: var(--pnova-warm-cream);
+  border-top: 1px solid var(--pnova-border-light);
+  padding: 10px 14px 12px;
+  flex: none;
+}
+
+.pnova-composer-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--pnova-border-subtle);
+  border-radius: var(--pnova-radius-lg);
+  padding: 6px 10px;
+  transition: all var(--pnova-dur-fast) var(--pnova-ease);
+}
+
+.pnova-composer-form:focus-within {
+  background: #FFFFFF;
+  border-color: var(--pnova-burgundy);
+  box-shadow: 0 0 0 3px var(--pnova-burgundy-soft);
+}
+
+.pnova-textarea {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  resize: none;
+  font-family: var(--pnova-font-sans);
+  font-size: 13.5px;
+  color: var(--pnova-text-primary);
+  line-height: 1.4;
+  padding: 6px 4px;
+  max-height: 110px;
+  margin: 0;
+}
+
+.pnova-textarea::placeholder {
+  color: var(--pnova-text-faint);
+}
+
+.pnova-send-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--pnova-radius-md);
+  background: var(--pnova-burgundy);
+  color: #FFFFFF;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex: none;
+  transition: all var(--pnova-dur-fast) var(--pnova-ease);
+}
+
+.pnova-send-btn:hover:not(:disabled) {
+  background: #8F173B;
+  transform: translateY(-1px);
+}
+
+.pnova-send-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pnova-composer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 10px;
+  font-family: var(--pnova-font-mono);
+  color: var(--pnova-text-faint);
+  padding: 0 4px;
+}
+
+/* ============================================================================
+   MOBILE FULL-SCREEN PRESENTATION (<640px)
+   Occupies 100vw × 100dvh with safe-area insets & keyboard resilience
+   ============================================================================ */
+
+@media (max-width: 640px) {
+  /* Hide the floating launcher pod when chat is open on mobile */
+  .pnova-scope.pnova-mobile-open .pnova-launcher-btn {
+    display: none !important;
+  }
+
+  .pnova-widget-container {
+    bottom: 16px;
+    right: 16px;
+  }
+
+  /* Full screen chat container on mobile */
+  .pnova-chat-panel {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    z-index: 99999 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    background: var(--pnova-warm-cream) !important;
+    animation: pnova-mobile-slide-up 0.26s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+
+  @keyframes pnova-mobile-slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .pnova-no-anim .pnova-chat-panel {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  /* Fixed mobile header respecting top notch / dynamic island */
+  .pnova-header {
+    padding-top: calc(14px + env(safe-area-inset-top, 0px)) !important;
+    padding-left: calc(16px + env(safe-area-inset-left, 0px)) !important;
+    padding-right: calc(16px + env(safe-area-inset-right, 0px)) !important;
+    padding-bottom: 12px !important;
+    background: #FFFDF9 !important;
+    border-bottom: 1px solid var(--pnova-border-light) !important;
+    box-shadow: 0 1px 4px rgba(34, 27, 36, 0.04) !important;
+  }
+
+  /* Independently scrollable conversation list */
+  .pnova-body {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding: 16px 14px !important;
+    background: var(--pnova-warm-bg-subtle) !important;
+  }
+
+  /* Mobile Composer Fixed at bottom respecting safe-area-inset-bottom */
+  .pnova-composer-dock {
+    padding-top: 10px !important;
+    padding-left: calc(14px + env(safe-area-inset-left, 0px)) !important;
+    padding-right: calc(14px + env(safe-area-inset-right, 0px)) !important;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px) + var(--pnova-keyboard-offset, 0px)) !important;
+    background: #FFFDF9 !important;
+    border-top: 1px solid var(--pnova-border-light) !important;
+    box-shadow: 0 -2px 10px rgba(34, 27, 36, 0.04) !important;
+  }
+
+  .pnova-launcher-btn {
+    width: 56px;
+    height: 56px;
+  }
+
+  .pnova-launcher-tooltip {
+    display: none !important;
+  }
+}
+
+.pnova-keyboard-open .pnova-composer-dock { --pnova-keyboard-offset: 280px !important; }

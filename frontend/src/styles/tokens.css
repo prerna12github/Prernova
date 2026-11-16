@@ -1,0 +1,247 @@
+/* ==========================================================================
+   PRERNOVA DESIGN SYSTEM TOKENS
+   Friendly Futuristic Robotics × Premium Minimal Interface
+   ========================================================================== */
+
+:root {
+  /* --- Brand Core Palette --- */
+  --c-frost-white: #F4F7FA;
+  --c-robot-silver: #E3EAF0;
+  --c-metal-grey: #CAD5DF;
+  --c-metal-border: #D5DFE8;
+  --c-graphite: #263544;
+  --c-graphite-light: #334455;
+  --c-deep-navy: #17232F;
+  --c-deep-navy-dark: #0F1720;
+  
+  /* --- Restrained Accent Palette --- */
+  --c-electric-cyan: #36C8E5;
+  --c-electric-cyan-dim: #259cb3;
+  --c-cyan-soft: rgba(54, 200, 229, 0.12);
+  --c-cyan-glow: rgba(54, 200, 229, 0.28);
+  --c-neural-blue: #5689E8;
+  --c-neural-blue-soft: rgba(86, 137, 232, 0.12);
+  --c-soft-violet: #8A83DB;
+  --c-signal-mint: #66C9AB;
+  --c-signal-mint-soft: rgba(102, 201, 171, 0.15);
+  --c-amber-alert: #F2994A;
+  --c-amber-soft: rgba(242, 153, 74, 0.15);
+  --c-red-alert: #EB5757;
+
+  /* --- Typography --- */
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-3xs: 0.65rem;  /* 10.4px */
+  --text-2xs: 0.75rem;  /* 12px */
+  --text-xs: 0.8125rem; /* 13px */
+  --text-sm: 0.875rem;  /* 14px */
+  --text-base: 0.9375rem; /* 15px */
+  --text-md: 1rem;       /* 16px */
+  --text-lg: 1.125rem;  /* 18px */
+  --text-xl: 1.35rem;   /* 21.6px */
+  --text-2xl: 1.75rem;  /* 28px */
+  --text-3xl: 2.25rem;  /* 36px */
+  --text-4xl: 2.75rem;  /* 44px */
+
+  /* --- Spacing --- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* --- Radii --- */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
+  --radius-pill: 9999px;
+
+  /* --- Dimensions --- */
+  --header-h: 58px;
+  --container-max: 760px;
+  --sidebar-w: 340px;
+
+  /* --- Motion --- */
+  --dur-fast: 150ms;
+  --dur-normal: 220ms;
+  --dur-slow: 350ms;
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   THEME: LIGHT (Primary Experience — 65% Silver/White, 25% Graphite, 10% Cyan)
+   ========================================================================== */
+html[data-theme="light"],
+html:not([data-theme="dark"]) {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg-app: #F4F7FA;
+  --bg-surface: #FFFFFF;
+  --bg-surface-elevated: #FFFFFF;
+  --bg-surface-subtle: #EBF1F6;
+  --bg-surface-sunken: #E3EAF0;
+  --bg-panel: #FFFFFF;
+
+  /* Borders & Hairlines */
+  --border-light: #E4ECF2;
+  --border-subtle: #D5DFE8;
+  --border-strong: #BAC8D4;
+  --border-focus: #36C8E5;
+
+  /* Typography Colors */
+  --text-primary: #17232F;
+  --text-secondary: #3D5063;
+  --text-muted: #5C7286;
+  --text-faint: #8A9CAE;
+  --text-inverse: #FFFFFF;
+
+  /* Interactive Elements */
+  --btn-primary-bg: #263544;
+  --btn-primary-text: #FFFFFF;
+  --btn-primary-hover: #17232F;
+  --btn-secondary-bg: #FFFFFF;
+  --btn-secondary-text: #263544;
+  --btn-secondary-border: #D5DFE8;
+  --btn-secondary-hover: #EBF1F6;
+
+  /* Chat Bubbles */
+  --bubble-visitor-bg: #EAF1FC;
+  --bubble-visitor-border: #D1E0F7;
+  --bubble-visitor-text: #17232F;
+  
+  --bubble-avatar-bg: #FFFFFF;
+  --bubble-avatar-border: #DCE5ED;
+  --bubble-avatar-text: #17232F;
+
+  --bubble-human-bg: #FDF9EE;
+  --bubble-human-border: #F3E5BE;
+  --bubble-human-text: #1F2833;
+  --spark-gold: #DDA326;
+
+  /* Accents & Status */
+  --accent-cyan: #1AAECB;
+  --accent-cyan-bg: rgba(26, 174, 203, 0.10);
+  --accent-blue: #5689E8;
+  --accent-mint: #2E9C7E;
+  --accent-mint-bg: rgba(46, 156, 126, 0.12);
+  --accent-amber: #D97724;
+  --accent-amber-bg: rgba(217, 119, 36, 0.12);
+
+  /* Elevation Shadows */
+  --shadow-sm: 0 1px 3px rgba(23, 35, 47, 0.05);
+  --shadow-md: 0 4px 12px rgba(23, 35, 47, 0.08), 0 1px 2px rgba(23, 35, 47, 0.04);
+  --shadow-lg: 0 12px 28px rgba(23, 35, 47, 0.10), 0 2px 6px rgba(23, 35, 47, 0.04);
+  --shadow-cyan: 0 0 0 3px rgba(54, 200, 229, 0.25);
+
+  /* Robot Shell & Eye Specs */
+  --robot-shell-white: #FFFFFF;
+  --robot-shell-shade: #E2EAF1;
+  --robot-panel-metal: #CBD7E2;
+  --robot-visor: #1E2D3B;
+  --robot-eye-led: #36C8E5;
+  --robot-eye-glow: drop-shadow(0 0 6px rgba(54, 200, 229, 0.95));
+
+  /* Code Block Colors */
+  --code-bg: #1B2632;
+  --code-text: #E6EEF5;
+  --code-border: #2C3C4C;
+}
+
+/* ==========================================================================
+   THEME: DARK (Premium Robotics Laboratory Workstation)
+   ========================================================================== */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-app: #121A22;
+  --bg-surface: #17232F;
+  --bg-surface-elevated: #1E2D3B;
+  --bg-surface-subtle: #223242;
+  --bg-surface-sunken: #0D141C;
+  --bg-panel: #17232F;
+
+  /* Borders & Hairlines */
+  --border-light: #223242;
+  --border-subtle: #2A3C4E;
+  --border-strong: #364C62;
+  --border-focus: #36C8E5;
+
+  /* Typography Colors */
+  --text-primary: #F4F7FA;
+  --text-secondary: #CAD5DF;
+  --text-muted: #8E9FAA;
+  --text-faint: #5D7282;
+  --text-inverse: #121A22;
+
+  /* Interactive Elements */
+  --btn-primary-bg: #36C8E5;
+  --btn-primary-text: #0F1720;
+  --btn-primary-hover: #4ED2ED;
+  --btn-secondary-bg: #1E2D3B;
+  --btn-secondary-text: #F4F7FA;
+  --btn-secondary-border: #2A3C4E;
+  --btn-secondary-hover: #26384A;
+
+  /* Chat Bubbles */
+  --bubble-visitor-bg: #1A2E44;
+  --bubble-visitor-border: #294463;
+  --bubble-visitor-text: #F4F7FA;
+
+  --bubble-avatar-bg: #18232F;
+  --bubble-avatar-border: #243547;
+  --bubble-avatar-text: #EBF1F6;
+
+  --bubble-human-bg: #2B2615;
+  --bubble-human-border: #4D411F;
+  --bubble-human-text: #FFF8E6;
+  --spark-gold: #F2C94C;
+
+  /* Accents & Status */
+  --accent-cyan: #36C8E5;
+  --accent-cyan-bg: rgba(54, 200, 229, 0.15);
+  --accent-blue: #6B9BF3;
+  --accent-mint: #66C9AB;
+  --accent-mint-bg: rgba(102, 201, 171, 0.18);
+  --accent-amber: #F2994A;
+  --accent-amber-bg: rgba(242, 153, 74, 0.18);
+
+  /* Elevation Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 14px 32px rgba(0, 0, 0, 0.60);
+  --shadow-cyan: 0 0 0 3px rgba(54, 200, 229, 0.35);
+
+  /* Robot Shell & Eye Specs */
+  --robot-shell-white: #E6EDF4;
+  --robot-shell-shade: #B8C7D5;
+  --robot-panel-metal: #556B80;
+  --robot-visor: #0A1118;
+  --robot-eye-led: #36C8E5;
+  --robot-eye-glow: drop-shadow(0 0 8px rgba(54, 200, 229, 1));
+
+  /* Code Block Colors */
+  --code-bg: #0C1218;
+  --code-text: #E2ECF5;
+  --code-border: #223242;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

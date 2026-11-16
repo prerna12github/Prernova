@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prernova — Personal AI Digital Twin</title>
+  <meta name="description" content="Meet Prernova, the personal AI digital twin of Prerna Kumari Sharma. Explore her AI projects, software engineering background, and technical journey." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <!-- Typography: Space Grotesk (tech display), Inter (clean UI), JetBrains Mono (code/labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles/tokens.css">
+  <link rel="stylesheet" href="/src/styles/base.css">
+  <link rel="stylesheet" href="/src/styles/robot.css">
+  <link rel="stylesheet" href="/src/styles/components.css">
+  <link rel="stylesheet" href="/src/styles/chat.css">
+</head>
+<body>
+
+  <!-- SVG ICON SPRITE -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <defs>
+      <style>
+        symbol { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+        symbol .fill { fill:currentColor; stroke:none; }
+      </style>
+    </defs>
+    <symbol id="i-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+    <symbol id="i-visitor" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-tool" viewBox="0 0 24 24"><rect x="5" y="6" width="14" height="12" rx="2"/><path d="M8.5 10.5l2 1.5-2 1.5"/><path d="M12.5 14h3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.3L19 7"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 9h6v6H9zM9 1v2M15 1v2M9 21v2M15 21v2M1 9h2M1 15h2M21 9h2M21 15h2"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+    <symbol id="i-academic" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+  </svg>
+
+  <!-- TOP BAR / NAVIGATION -->
+  <header class="topbar">
+    <a href="/" class="brand" title="Prernova — Personal AI Digital Twin">
+      <span class="brand-mark" aria-hidden="true">
+        <!-- Geometric P Logo -->
+        <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+          <rect x="5" y="4" width="10" height="20" rx="2" fill="var(--c-graphite)" />
+          <path d="M13 4 H18 C21.5 4 24 6.5 24 10 C24 13.5 21.5 16 18 16 H13 Z" fill="var(--accent-cyan)" />
+          <circle cx="13" cy="10" r="2.5" fill="#FFFFFF" />
+        </svg>
+      </span>
+      <div class="brand-info">
+        <div class="brand-name">PRERNOVA</div>
+        <div class="brand-sub">PERSONAL DIGITAL INTELLIGENCE</div>
+      </div>
+    </a>
+
+    <div class="topbar-right">
+      <a href="https://www.prernabuilds.me" target="_blank" rel="noopener noreferrer" class="btn btn--secondary btn--sm" id="portfolioBtn" title="Visit Prerna's Portfolio">
+        Portfolio <svg class="icon icon--sm"><use href="#i-external"/></svg>
+      </a>
+
+      <span class="divider-v"></span>
+
+      <label class="name-field" title="Your name or initials">
+        <svg class="icon icon--sm" style="color:var(--text-faint)"><use href="#i-visitor"/></svg>
+        <input type="text" id="visitorNameInput" placeholder="Your name" maxlength="50" autocomplete="off" />
+      </label>
+
+      <label class="switch" title="Remember this conversation in your browser">
+        <input type="checkbox" id="keepChatSwitch" checked>
+        <span class="track"><span class="thumb"></span></span>
+        <span class="switch-label">Keep chat</span>
+      </label>
+
+      <button class="btn btn--ghost btn--sm" id="resetBtn" title="Start a fresh conversation">
+        <svg class="icon icon--sm"><use href="#i-reset"/></svg> Reset
+      </button>
+
+      <span class="divider-v"></span>
+
+      <button class="icon-btn" id="themeToggleBtn" title="Toggle dark / light theme" aria-label="Toggle theme">
+        <svg class="icon icon--sm" id="themeIcon"><use href="#i-moon"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- CHAT AREA -->
+  <main class="chat">
+    <div class="convo" id="convoScroll">
+      <div class="convo-inner" id="messagesContainer">
+        <div class="day-sep"><span>Today</span></div>
+
+        <!-- ROBOT INTRODUCTION CARD -->
+        <div class="intro" id="introCard">
+          <div class="intro-robot-wrap" id="introRobotContainer">
+            <!-- Programmatically populated by createRobotAvatar('lg', 'idle') -->
+          </div>
+
+          <h1>Hello, I'm <span class="text-highlight">Prernova</span>.</h1>
+          <p class="intro-desc">
+            I'm Prerna's digital twin. I can tell you about her projects, technical interests, skills, learning journey and the things she's building.
+          </p>
+          <div class="intro-prompt-invitation">Ask me anything about Prerna.</div>
+
+          <!-- 6 SUGGESTED QUESTIONS GRID -->
+          <div class="suggest-grid" id="suggestGrid">
+            <button class="suggest-card" type="button" data-query="What is Prerna building currently?">
+              <div class="suggest-card-icon"><svg class="icon icon--sm"><use href="#i-spark"/></svg></div>
+              <span class="suggest-card-text">What is Prerna building currently?</span>
+            </button>
+
+            <button class="suggest-card" type="button" data-query="Tell me about her AI projects.">
+              <div class="suggest-card-icon"><svg class="icon icon--sm"><use href="#i-spark"/></svg></div>
+              <span class="suggest-card-text">Tell me about her AI projects.</span>
+            </button>
+
+            <button class="suggest-card" type="button" data-query="What technologies does she work with?">
+              <div class="suggest-card-icon"><svg class="icon icon--sm"><use href="#i-code"/></svg></div>
+              <span class="suggest-card-text">What technologies does she work with?</span>
+            </button>
+
+            <button class="suggest-card" type="button" data-query="Explain her Agentic Literature Review Assistant.">
+              <div class="suggest-card-icon"><svg class="icon icon--sm"><use href="#i-chip"/></svg></div>
+              <span class="suggest-card-text">Explain her Agentic Literature Review Assistant.</span>
+            </button>
+
+            <button class="suggest-card" type="button" data-query="What is her educational background?">
+              <div class="suggest-card-icon"><svg class="icon icon--sm"><use href="#i-academic"/></svg></div>
+              <span class="suggest-card-text">What is her educational background?</span>
+            </button>
+
+            <button class="suggest-card" type="button" data-query="What are her current technical interests?">
+              <div class="suggest-card-icon"><svg class="icon icon--sm"><use href="#i-tool"/></svg></div>
+              <span class="suggest-card-text">What are her current technical interests?</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- FLOATING COMPOSER DOCK -->
+    <footer class="composer-dock">
+      <div class="composer-wrap">
+        <form class="composer" id="composerForm">
+          <textarea
+            id="messageInput"
+            class="composer-textarea"
+            placeholder="Ask Prernova something about Prerna..."
+            rows="1"
+            maxlength="100000"
+            aria-label="Message Prernova"
+            autofocus
+          ></textarea>
+
+          <button type="submit" class="composer-send" id="sendBtn" title="Send message (Enter)" aria-label="Send message" disabled>
+            <svg class="icon"><use href="#i-send"/></svg>
+          </button>
+        </form>
+
+        <div class="composer-hint">
+          <div class="composer-hint-left">
+            <span>Enter sends</span>
+            <span class="sep"></span>
+            <span>Shift+Enter newline</span>
+            <span class="sep"></span>
+            <span>Type <code style="font-family:var(--font-mono);color:var(--accent-cyan)">Q1</code>–<code style="font-family:var(--font-mono);color:var(--accent-cyan)">Q12</code> for instant FAQ</span>
+          </div>
+          <div class="composer-hint-right">
+            <span>Prernova can make mistakes. Verify important information.</span>
+            <span class="sep"></span>
+            <a href="/admin">Admin Console</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Entry Script for Vite -->
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

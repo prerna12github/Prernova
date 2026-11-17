@@ -1,0 +1,38 @@
+<!-- Ready-to-paste embed snippet for Prernova -->
+<style>
+  .prernova-frame-wrap {
+    width: 100%;
+    max-width: 100vw;
+    height: 85vh;
+    min-height: 600px;
+    border: none;
+    overflow: hidden;
+  }
+  .prernova-frame {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+</style>
+
+<div class="prernova-frame-wrap">
+  <iframe
+    id="prernovaFrame"
+    class="prernova-frame"
+    title="Prernova — AI Digital Twin of Prerna Kumari Sharma"
+    src="https://prernova.fly.dev"
+    allow="clipboard-write"
+  ></iframe>
+</div>
+
+<script>
+  (function() {
+    var BASE = "https://prernova.fly.dev";
+    var params = new URLSearchParams(window.location.search);
+    var q = params.get("q");
+    var frame = document.getElementById("prernovaFrame");
+    if (frame && q) {
+      frame.src = BASE + "/?q=" + encodeURIComponent(q);
+    }
+  })();
+</script>

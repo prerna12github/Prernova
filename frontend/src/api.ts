@@ -39,6 +39,17 @@ export interface ToolCallData {
   detail: string;
 }
 
+const API_BASE_URL = (
+  (import.meta as { env?: Record<string, string | undefined> }).env?.VITE_PRENOVA_API_URL || ""
+)
+  .trim()
+  .replace(/\/+$/, "");
+
+export function getApiUrl(path: string): string {
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  return `${API_BASE_URL}${normalizedPath}`;
+}
+
 export function getCookie(name: string): string | null {
   const match = document.cookie.match(new RegExp("(^|;\\s*)(" + name + ")=([^;]*)"));
   return match ? decodeURIComponent(match[3]) : null;
@@ -54,26 +65,26 @@ export function deleteCookie(name: string): void {
 }
 
 export async function fetchConfig(): Promise<PublicConfig> {
-  const res = await fetch("/api/config");
+  const res = await fetch(getApiUrl("/api/config"));
   if (!res.ok) throw new Error("Failed to load config");
   return res.json();
 }
 
 export async function resetConversation(): Promise<string> {
-  const res = await fetch("/api/conversations/reset", { method: "POST" });
+  const res = await fetch(getApiUrl("/api/conversations/reset"), { method: "POST" });
   if (!res.ok) throw new Error("Failed to reset conversation");
   const data = await res.json();
   return data.conversation_id;
 }
 
 export async function fetchConversationHistory(cid: string): Promise<ConversationHistory> {
-  const res = await fetch(`/api/conversations/${encodeURIComponent(cid)}`);
+  const res = await fetch(getApiUrl(`/api/conversations/${encodeURIComponent(cid)}`));
   if (!res.ok) throw new Error("Failed to fetch conversation history");
   return res.json();
 }
 
 export async function updateVisitorName(cid: string, name: string): Promise<void> {
-  await fetch(`/api/conversations/${encodeURIComponent(cid)}/name`, {
+  await fetch(getApiUrl(`/api/conversations/${encodeURIComponent(cid)}/name`), {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ name }),
@@ -96,7 +107,7 @@ export async function streamChatMessage(
   callbacks: StreamChatCallbacks,
   signal?: AbortSignal,
 ): Promise<void> {
-  const res = await fetch("/api/chat", {
+  const res = await fetch(getApiUrl("/api/chat"), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -183,13 +194,13 @@ export async function streamChatMessage(
 // --- Admin APIs ---
 
 export async function checkAdminAuth(): Promise<{ authenticated: boolean; owner_name?: string }> {
-  const res = await fetch("/admin/me");
+  const res = await fetch(getApiUrl("/admin/me"));
   if (!res.ok) return { authenticated: false };
   return res.json();
 }
 
 export async function adminLogin(password: string): Promise<{ authenticated: boolean; owner_name?: string }> {
-  const res = await fetch("/admin/login", {
+  const res = await fetch(getApiUrl("/admin/login"), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ password }),
@@ -202,23 +213,23 @@ export async function adminLogin(password: string): Promise<{ authenticated: boo
 }
 
 export async function adminLogout(): Promise<void> {
-  await fetch("/admin/logout", { method: "POST" });
+  await fetch(getApiUrl("/admin/logout"), { method: "POST" });
 }
 
 export async function fetchAdminConversations(): Promise<AdminConversationSummary[]> {
-  const res = await fetch("/api/admin/conversations");
+  const res = await fetch(getApiUrl("/api/admin/conversations"));
   if (!res.ok) throw new Error("Failed to load admin conversations");
   return res.json();
 }
 
 export async function openAdminConversation(cid: string): Promise<ConversationHistory> {
-  const res = await fetch(`/api/admin/conversations/${encodeURIComponent(cid)}`);
+  const res = await fetch(getApiUrl(`/api/admin/conversations/${encodeURIComponent(cid)}`));
   if (!res.ok) throw new Error("Failed to open conversation");
   return res.json();
 }
 
 export async function sendAdminReply(cid: string, content: string): Promise<Message> {
-  const res = await fetch(`/api/admin/conversations/${encodeURIComponent(cid)}/reply`, {
+  const res = await fetch(getApiUrl(`/api/admin/conversations/${encodeURIComponent(cid)}/reply`), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ content }),
@@ -228,7 +239,7 @@ export async function sendAdminReply(cid: string, content: string): Promise<Mess
 }
 
 export async function resolveAdminConversation(cid: string): Promise<void> {
-  const res = await fetch(`/api/admin/conversations/${encodeURIComponent(cid)}/resolve`, {
+  const res = await fetch(getApiUrl(`/api/admin/conversations/${encodeURIComponent(cid)}/resolve`), {
     method: "POST",
   });
   if (!res.ok) throw new Error("Failed to resolve conversation");

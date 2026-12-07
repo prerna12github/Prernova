@@ -113,6 +113,8 @@ def test_unrelated_general_question_scope_response_no_notification(monkeypatch):
 
     async def fake_run(agent, task):
         assert SCOPE_FALLBACK_RESPONSE in agent.instructions
+        assert "Prernova, Prerna's digital twin" in agent.instructions
+        assert "ai assistant" not in agent.instructions.lower()
         return SimpleNamespace(final_output=SCOPE_FALLBACK_RESPONSE)
 
     monkeypatch.setattr(agent_module.Runner, "run", fake_run)
@@ -120,6 +122,8 @@ def test_unrelated_general_question_scope_response_no_notification(monkeypatch):
         get_response("What is the capital of France?")
     )
     assert response == SCOPE_FALLBACK_RESPONSE
+    assert "Prernova, Prerna's digital twin" in response
+    assert "ai assistant" not in response.lower()
     assert needs_attention is False
     assert tool_calls == []
     assert sent == []
@@ -130,6 +134,8 @@ def test_unrelated_personal_question_scope_response_no_notification(monkeypatch)
 
     async def fake_run(agent, task):
         assert SCOPE_FALLBACK_RESPONSE in agent.instructions
+        assert "Prernova, Prerna's digital twin" in agent.instructions
+        assert "ai assistant" not in agent.instructions.lower()
         return SimpleNamespace(final_output=SCOPE_FALLBACK_RESPONSE)
 
     monkeypatch.setattr(agent_module.Runner, "run", fake_run)
@@ -137,6 +143,8 @@ def test_unrelated_personal_question_scope_response_no_notification(monkeypatch)
         get_response("What is Prerna's favorite food and hometown address?")
     )
     assert response == SCOPE_FALLBACK_RESPONSE
+    assert "Prernova, Prerna's digital twin" in response
+    assert "ai assistant" not in response.lower()
     assert needs_attention is False
     assert tool_calls == []
     assert sent == []

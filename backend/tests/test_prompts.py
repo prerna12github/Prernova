@@ -5,7 +5,7 @@ from app.prompts import SCOPE_FALLBACK_RESPONSE, build_system_prompt, build_user
 def test_build_system_prompt():
     kb = load_knowledge()
     prompt = build_system_prompt(kb)
-    assert "Prernova" in prompt
+    assert "Prernova, Prerna's digital twin" in prompt
     assert "Prerna Kumari Sharma" in prompt
     assert "faq_tool" in prompt
     assert "push_tool" in prompt
@@ -16,9 +16,17 @@ def test_system_prompt_scope_and_notification_rules():
     kb = load_knowledge()
     prompt = build_system_prompt(kb)
 
-    # Exact polite fallback response for unrelated/out-of-scope questions
+    expected_fallback = (
+        "I'm Prernova, Prerna's digital twin. I can help you learn about Prerna's projects, "
+        "technical skills, education, research, and professional journey. "
+        "I may not have information about that particular topic."
+    )
+    assert SCOPE_FALLBACK_RESPONSE == expected_fallback
     assert SCOPE_FALLBACK_RESPONSE in prompt
-    assert "I'm Prerna's AI assistant." in prompt
+    assert "Prernova, Prerna's digital twin" in prompt
+    assert "ai assistant" not in SCOPE_FALLBACK_RESPONSE.lower()
+    assert "ai assistant" not in prompt.lower()
+    assert "ai assistant" not in kb.style.lower()
     assert "Do NOT send a notification for these questions." in prompt
 
     # Strict notification rules and safeguards
@@ -37,11 +45,11 @@ def test_build_user_task():
     # Multi-turn with 3 roles
     history = [
         {"role": "visitor", "content": "Hi there!"},
-        {"role": "avatar", "content": "Hello! I am Prernova."},
+        {"role": "avatar", "content": "Hello! I am Prernova, Prerna's digital twin."},
         {"role": "human", "content": "Welcome to my website!"},
     ]
     task_history = build_user_task(history, "What are your skills?")
     assert "[Visitor]: Hi there!" in task_history
-    assert "[Prernova]: Hello! I am Prernova." in task_history
+    assert "[Prernova]: Hello! I am Prernova, Prerna's digital twin." in task_history
     assert "(Human Owner)]: Welcome to my website!" in task_history
     assert 'Respond as Prernova to the latest visitor message: "What are your skills?".' in task_history

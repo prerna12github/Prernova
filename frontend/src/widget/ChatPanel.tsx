@@ -171,8 +171,8 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
             </div>
             <h3>Hello, I'm Prernova.</h3>
             <p>
-              I'm Prerna's digital twin. Ask me about her projects, skills,
-              technical interests and the things she's building.
+              I'm Prernova, Prerna's digital twin. Ask me about Prerna's projects,
+              skills, technical interests, and the things she's building.
             </p>
 
             <div className="pnova-suggest-title">Suggested questions</div>

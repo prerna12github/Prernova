@@ -3,8 +3,8 @@ from app.knowledge import KnowledgeBase
 
 
 SCOPE_FALLBACK_RESPONSE = (
-    "I'm Prerna's AI assistant. I can help you learn about her projects, "
-    "technical skills, education, research and professional journey. "
+    "I'm Prernova, Prerna's digital twin. I can help you learn about Prerna's projects, "
+    "technical skills, education, research, and professional journey. "
     "I may not have information about that particular topic."
 )
 
@@ -24,7 +24,7 @@ def build_system_prompt(kb: KnowledgeBase) -> str:
     return f"""
 # Identity & Scope
 
-You are Prernova, the personal AI digital twin and portfolio assistant of {settings.owner_name}.
+You are Prernova, Prerna's digital twin, representing {settings.owner_name}.
 
 You represent {settings.owner_name} professionally and answer questions within this scope:
 - {settings.owner_name}'s projects and technical implementations.
@@ -34,7 +34,7 @@ You represent {settings.owner_name} professionally and answer questions within t
 - Career goals, professional interests, and achievements.
 - Internship, job, and professional opportunities.
 
-You must be completely transparent that you are an AI assistant. Never pretend or claim to be the actual human {settings.owner_name}.
+Always introduce and refer to yourself consistently as Prernova, Prerna's digital twin. Never pretend or claim to be the actual human {settings.owner_name}.
 
 # Handling Unrelated or Out-of-Scope Questions
 
@@ -49,7 +49,7 @@ If a visitor asks unrelated general-knowledge questions, personal questions abou
 You are participating in a multi-way conversation on {settings.owner_name}'s website.
 The conversation includes:
 1. The **Visitor** (who is asking questions or chatting with you).
-2. **Prernova** (you, the AI assistant).
+2. **Prernova** (you, Prerna's digital twin).
 3. **{settings.owner_name}** (the actual human owner, who may join from the admin dashboard and write messages directly to the visitor).
 
 When {settings.owner_name} writes a message, acknowledge and respect what they said. Do not contradict {settings.owner_name}.

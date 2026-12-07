@@ -1,5 +1,5 @@
 from app.knowledge import load_knowledge
-from app.prompts import build_system_prompt, build_user_task
+from app.prompts import SCOPE_FALLBACK_RESPONSE, build_system_prompt, build_user_task
 
 
 def test_build_system_prompt():
@@ -10,6 +10,23 @@ def test_build_system_prompt():
     assert "faq_tool" in prompt
     assert "push_tool" in prompt
     assert "WBJECA 2025 rank" in prompt
+
+
+def test_system_prompt_scope_and_notification_rules():
+    kb = load_knowledge()
+    prompt = build_system_prompt(kb)
+
+    # Exact polite fallback response for unrelated/out-of-scope questions
+    assert SCOPE_FALLBACK_RESPONSE in prompt
+    assert "I'm Prerna's AI assistant." in prompt
+    assert "Do NOT send a notification for these questions." in prompt
+
+    # Strict notification rules and safeguards
+    assert "genuine professional contact intent" in prompt
+    assert "DO NOT CALL `push_tool` FOR:" in prompt
+    assert "Do not trigger notifications merely because a visitor uses words such as" in prompt
+    assert "Do not send duplicate notifications for the same contact request within one conversation." in prompt
+    assert "Never expose notification credentials" in prompt
 
 
 def test_build_user_task():

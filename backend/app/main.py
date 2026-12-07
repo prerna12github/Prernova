@@ -202,15 +202,16 @@ def get_public_config():
 # --- Visitor Endpoints ---
 
 @app.post("/api/conversations/reset")
-def reset_conversation(response: Response):
+def reset_conversation(request: Request, response: Response):
     """Generate a fresh conversation UUID and set the visitor session cookie."""
     new_cid = str(uuid.uuid4())
+    is_secure = should_use_secure_cookie(request)
     response.set_cookie(
         key=VISITOR_COOKIE_NAME,
         value=new_cid,
         max_age=VISITOR_COOKIE_MAX_AGE,
-        samesite="lax",
-        secure=settings.cookie_secure,
+        samesite="none" if is_secure else "lax",
+        secure=is_secure,
         path="/",
     )
     return {"conversation_id": new_cid}
@@ -269,6 +270,7 @@ async def chat_endpoint(request: Request, payload: ChatRequest):
         or request.cookies.get(VISITOR_COOKIE_NAME)
     )
     cid = validate_or_mint_uuid(raw_cid)
+    is_secure = should_use_secure_cookie(request)
 
     # 2. Rate limit: 20 messages per minute per conversation_id
     if not rate_limiter.hit(chat_rate_limit, cid):
@@ -320,9 +322,9 @@ async def chat_endpoint(request: Request, payload: ChatRequest):
 
         async def instant_generator() -> AsyncGenerator[str, None]:
             # Yield instant tag event followed by complete done event
-            yield f"event: instant\ndata: {json.dumps({'content': instant_answer, 'faq': faq_num})}\n\n"
+            yield f"event: instant\ndata: {json.dumps({'content': instant_answer, 'faq': faq_num, 'conversation_id': cid})}\n\n"
             yield f"event: delta\ndata: {json.dumps(instant_answer)}\n\n"
-            yield f"event: done\ndata: {json.dumps({'content': instant_answer, 'needs_attention': False, 'tool_calls': []})}\n\n"
+            yield f"event: done\ndata: {json.dumps({'content': instant_answer, 'needs_attention': False, 'tool_calls': [], 'conversation_id': cid})}\n\n"
 
         resp = StreamingResponse(
             instant_generator(),
@@ -337,8 +339,8 @@ async def chat_endpoint(request: Request, payload: ChatRequest):
             key=VISITOR_COOKIE_NAME,
             value=cid,
             max_age=VISITOR_COOKIE_MAX_AGE,
-            samesite="lax",
-            secure=settings.cookie_secure,
+            samesite="none" if is_secure else "lax",
+            secure=is_secure,
             path="/",
         )
         return resp
@@ -375,7 +377,8 @@ async def chat_endpoint(request: Request, payload: ChatRequest):
                     final_content = event_data.get("content", final_content)
                     final_attention = event_data.get("needs_attention", False)
                     final_tools = event_data.get("tool_calls", [])
-                    yield f"event: done\ndata: {json.dumps(event_data)}\n\n"
+                    done_payload = {**event_data, "conversation_id": cid}
+                    yield f"event: done\ndata: {json.dumps(done_payload)}\n\n"
                 elif event_type == "error":
                     yield f"event: error\ndata: {json.dumps(event_data)}\n\n"
 
@@ -407,8 +410,8 @@ async def chat_endpoint(request: Request, payload: ChatRequest):
         key=VISITOR_COOKIE_NAME,
         value=cid,
         max_age=VISITOR_COOKIE_MAX_AGE,
-        samesite="lax",
-        secure=settings.cookie_secure,
+        samesite="none" if is_secure else "lax",
+        secure=is_secure,
         path="/",
     )
     return response

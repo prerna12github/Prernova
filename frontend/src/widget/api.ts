@@ -21,19 +21,51 @@ export interface StreamChatCallbacks {
   onStatus?: (status: string) => void;
   onToolCall?: (data: { tool: string; args: any }) => void;
   onDelta?: (delta: string) => void;
-  onInstant?: (data: { content: string; faq: number }) => void;
-  onDone?: (data: { content: string; needs_attention: boolean; tool_calls: any[] }) => void;
+  onInstant?: (data: { content: string; faq: number; conversation_id?: string }) => void;
+  onDone?: (data: { content: string; needs_attention: boolean; tool_calls: any[]; conversation_id?: string }) => void;
   onError?: (err: string) => void;
 }
 
 export const STORAGE_CID_KEY = "prernova_conversation_id";
 
-export function getStoredConversationId(): string | null {
+function getCookieValue(name: string): string | null {
   try {
-    return localStorage.getItem(STORAGE_CID_KEY);
+    const match = document.cookie.match(new RegExp("(^|;\\s*)(" + name + ")=([^;]*)"));
+    return match ? decodeURIComponent(match[3]) : null;
   } catch {
     return null;
   }
+}
+
+function setFirstPartyCookie(name: string, value: string, days = 365): void {
+  try {
+    const expires = new Date(Date.now() + days * 864e5).toUTCString();
+    const secureFlag =
+      typeof window !== "undefined" && window.location.protocol === "https:" ? "; Secure" : "";
+    document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax${secureFlag}`;
+  } catch {
+    // Ignore cookie errors in restricted contexts
+  }
+}
+
+function deleteFirstPartyCookie(name: string): void {
+  try {
+    const secureFlag =
+      typeof window !== "undefined" && window.location.protocol === "https:" ? "; Secure" : "";
+    document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax${secureFlag}`;
+  } catch {
+    // Ignore cookie errors in restricted contexts
+  }
+}
+
+export function getStoredConversationId(): string | null {
+  try {
+    const localCid = localStorage.getItem(STORAGE_CID_KEY);
+    if (localCid) return localCid;
+  } catch {
+    // Ignore storage errors in restricted contexts
+  }
+  return getCookieValue("conversation_id");
 }
 
 export function setStoredConversationId(cid: string): void {
@@ -42,6 +74,7 @@ export function setStoredConversationId(cid: string): void {
   } catch {
     // Ignore storage errors in restricted contexts
   }
+  setFirstPartyCookie("conversation_id", cid);
 }
 
 export function clearStoredConversationId(): void {
@@ -50,6 +83,7 @@ export function clearStoredConversationId(): void {
   } catch {
     // Ignore
   }
+  deleteFirstPartyCookie("conversation_id");
 }
 
 function cleanBaseUrl(url?: string): string {
@@ -62,7 +96,7 @@ function cleanBaseUrl(url?: string): string {
  */
 export async function fetchPublicConfig(baseUrl?: string): Promise<PublicConfig> {
   const root = cleanBaseUrl(baseUrl);
-  const res = await fetch(`${root}/api/config`);
+  const res = await fetch(`${root}/api/config`, { credentials: "include" });
   if (!res.ok) throw new Error("Failed to load Prernova configuration");
   return res.json();
 }

@@ -41,6 +41,8 @@ const composerForm = document.getElementById("composerForm") as HTMLFormElement 
 const messageInput = document.getElementById("messageInput") as HTMLTextAreaElement | null;
 const sendBtn = document.getElementById("sendBtn") as HTMLButtonElement | null;
 
+const CONVERSATION_STORAGE_KEY = "prernova_conversation_id";
+
 // Application State
 let conversationId: string | null = null;
 let ownerName = "Prerna Kumari Sharma";
@@ -51,6 +53,50 @@ let pollIntervalId: number | null = null;
 let introRobotEl: HTMLElement | null = null;
 let abortController: AbortController | null = null;
 const renderedMessageKeys = new Set<string>();
+
+function isKeepChatEnabled(): boolean {
+  if (keepChatSwitch) return keepChatSwitch.checked;
+  try {
+    return localStorage.getItem("prernova_keep_chat") !== "false";
+  } catch {
+    return true;
+  }
+}
+
+function getPersistedConversationId(): string | null {
+  const cookieCid = getCookie("conversation_id") || getCookie("prernova_session");
+  if (cookieCid) return cookieCid;
+  try {
+    return localStorage.getItem(CONVERSATION_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function persistConversationId(cid: string): void {
+  conversationId = cid;
+  if (isKeepChatEnabled()) {
+    setCookie("conversation_id", cid);
+    setCookie("prernova_session", cid);
+    try {
+      localStorage.setItem(CONVERSATION_STORAGE_KEY, cid);
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+  } else {
+    clearPersistedConversationId();
+  }
+}
+
+function clearPersistedConversationId(): void {
+  deleteCookie("conversation_id");
+  deleteCookie("prernova_session");
+  try {
+    localStorage.removeItem(CONVERSATION_STORAGE_KEY);
+  } catch {
+    // Ignore storage errors in restricted contexts
+  }
+}
 
 /**
  * Initialize application once DOM is ready
@@ -83,14 +129,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     console.warn("Could not load backend public config:", err);
   }
 
-  // Resolve session cookie
-  conversationId = getCookie("conversation_id") || getCookie("prernova_session");
+  // Resolve persisted conversation ID (first-party cookie + localStorage)
+  conversationId = getPersistedConversationId();
 
   if (keepChat && conversationId) {
+    persistConversationId(conversationId);
     await loadConversation(conversationId);
   } else if (!keepChat && conversationId) {
-    deleteCookie("conversation_id");
-    deleteCookie("prernova_session");
+    clearPersistedConversationId();
     conversationId = null;
   }
 
@@ -175,11 +221,10 @@ function setupEventListeners(): void {
       if (!keepChatSwitch) return;
       const isChecked = keepChatSwitch.checked;
       localStorage.setItem("prernova_keep_chat", String(isChecked));
-      if (!isChecked && conversationId) {
-        deleteCookie("conversation_id");
-        deleteCookie("prernova_session");
-      } else if (isChecked && conversationId) {
-        setCookie("conversation_id", conversationId);
+      if (!isChecked) {
+        clearPersistedConversationId();
+      } else if (conversationId) {
+        persistConversationId(conversationId);
       }
     });
   }
@@ -309,7 +354,10 @@ async function submitMessage(overrideText?: string): Promise<void> {
           updateToolStatus(streamElements.toolStack, data);
           scrollToBottom();
         },
-        onInstant: (data: { content: string; faq: number }) => {
+        onInstant: (data: { content: string; faq: number; conversation_id?: string }) => {
+          if (data.conversation_id) {
+            persistConversationId(data.conversation_id);
+          }
           streamElements.instantTag.style.display = "inline-flex";
           streamElements.instantTag.textContent = `instant · Q${data.faq}`;
           setRobotState(streamElements.robotEl, "responding");
@@ -330,7 +378,11 @@ async function submitMessage(overrideText?: string): Promise<void> {
           enhanceCodeBlocks(streamElements.bubble);
           scrollToBottom();
         },
-        onDone: (data: { content: string; needs_attention: boolean; tool_calls: any[] }) => {
+        onDone: (data: { content: string; needs_attention: boolean; tool_calls: any[]; conversation_id?: string }) => {
+          if (data.conversation_id) {
+            persistConversationId(data.conversation_id);
+          }
+
           // Clean up typing indicator if still present
           const typing = streamElements.bubble.querySelector(".typing");
           if (typing) typing.remove();
@@ -384,13 +436,10 @@ async function submitMessage(overrideText?: string): Promise<void> {
     focusComposer();
     scrollToBottom();
 
-    // Sync conversation ID from cookie if newly created by backend
-    const cookieCid = getCookie("conversation_id") || getCookie("prernova_session");
-    if (cookieCid) {
-      conversationId = cookieCid;
-      if (keepChatSwitch?.checked) {
-        setCookie("conversation_id", cookieCid);
-      }
+    // Sync conversation ID if available from local cookie/storage or active session
+    const syncedCid = conversationId || getPersistedConversationId();
+    if (syncedCid) {
+      persistConversationId(syncedCid);
     }
   }
 }
@@ -649,7 +698,19 @@ function scrollToBottom(): void {
 async function loadConversation(cid: string): Promise<void> {
   try {
     const history = await fetchConversationHistory(cid);
-    if (!history || !history.messages || history.messages.length === 0) return;
+    if (!history) return;
+
+    if (!currentVisitorName && history.conversation_name) {
+      currentVisitorName = history.conversation_name;
+      if (visitorNameInput) visitorNameInput.value = currentVisitorName;
+      try {
+        localStorage.setItem("prernova_visitor_name", currentVisitorName);
+      } catch {
+        // Ignore storage errors
+      }
+    }
+
+    if (!history.messages || history.messages.length === 0) return;
 
     if (introCard) {
       introCard.style.display = "none";
@@ -673,15 +734,7 @@ async function handleReset(): Promise<void> {
 
   try {
     const newCid = await resetConversation();
-    conversationId = newCid;
-
-    if (keepChatSwitch?.checked) {
-      setCookie("conversation_id", newCid);
-      setCookie("prernova_session", newCid);
-    } else {
-      deleteCookie("conversation_id");
-      deleteCookie("prernova_session");
-    }
+    persistConversationId(newCid);
 
     renderedMessageKeys.clear();
 

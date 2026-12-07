@@ -57,11 +57,15 @@ export function getCookie(name: string): string | null {
 
 export function setCookie(name: string, value: string, days = 365): void {
   const expires = new Date(Date.now() + days * 864e5).toUTCString();
-  document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax`;
+  const secureFlag =
+    typeof window !== "undefined" && window.location.protocol === "https:" ? "; Secure" : "";
+  document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax${secureFlag}`;
 }
 
 export function deleteCookie(name: string): void {
-  document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax`;
+  const secureFlag =
+    typeof window !== "undefined" && window.location.protocol === "https:" ? "; Secure" : "";
+  document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax${secureFlag}`;
 }
 
 export async function fetchConfig(): Promise<PublicConfig> {
@@ -101,8 +105,8 @@ export interface StreamChatCallbacks {
   onStatus?: (status: string) => void;
   onToolCall?: (data: ToolCallData) => void;
   onDelta?: (delta: string) => void;
-  onInstant?: (data: { content: string; faq: number }) => void;
-  onDone?: (data: { content: string; needs_attention: boolean; tool_calls: any[] }) => void;
+  onInstant?: (data: { content: string; faq: number; conversation_id?: string }) => void;
+  onDone?: (data: { content: string; needs_attention: boolean; tool_calls: any[]; conversation_id?: string }) => void;
   onError?: (err: string) => void;
 }
 

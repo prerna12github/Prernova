@@ -59,6 +59,7 @@ export const PrernovaWidget: React.FC<PrernovaWidgetProps> = ({
     const existingCid = getStoredConversationId();
     if (existingCid) {
       setConversationId(existingCid);
+      setStoredConversationId(existingCid);
       fetchConversationHistory(existingCid, apiBaseUrl)
         .then((history) => {
           if (history && history.length > 0) {
@@ -110,6 +111,7 @@ export const PrernovaWidget: React.FC<PrernovaWidgetProps> = ({
     try {
       const newCid = await resetConversation(apiBaseUrl);
       setConversationId(newCid);
+      setStoredConversationId(newCid);
       setMessages([]);
     } catch {
       // Local fallback reset
@@ -178,6 +180,10 @@ export const PrernovaWidget: React.FC<PrernovaWidgetProps> = ({
           }
         },
         onInstant: (instantData) => {
+          if (instantData?.conversation_id) {
+            setConversationId(instantData.conversation_id);
+            setStoredConversationId(instantData.conversation_id);
+          }
           accumulatedContent = instantData.content;
           setRobotState("responding");
 
@@ -199,6 +205,10 @@ export const PrernovaWidget: React.FC<PrernovaWidgetProps> = ({
           }
         },
         onDone: (doneData) => {
+          if (doneData?.conversation_id) {
+            setConversationId(doneData.conversation_id);
+            setStoredConversationId(doneData.conversation_id);
+          }
           setIsGenerating(false);
           setRobotState("idle");
           const finalContent = doneData?.content || accumulatedContent;

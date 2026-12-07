@@ -177,3 +177,99 @@ def test_admin_authentication_and_protected_routes():
     logout_res = client.post("/admin/logout")
     assert logout_res.status_code == 200
     assert logout_res.json()["authenticated"] is False
+
+
+def test_cors_allows_vercel_frontend_with_credentials():
+    vercel_origin = "https://prernova.vercel.app"
+
+    preflight = client.options(
+        "/admin/login",
+        headers={
+            "Origin": vercel_origin,
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "content-type",
+        },
+    )
+    assert preflight.status_code == 200
+    assert preflight.headers.get("access-control-allow-origin") == vercel_origin
+    assert preflight.headers.get("access-control-allow-credentials") == "true"
+
+    me_res = client.get("/admin/me", headers={"Origin": vercel_origin})
+    assert me_res.status_code == 200
+    assert me_res.headers.get("access-control-allow-origin") == vercel_origin
+    assert me_res.headers.get("access-control-allow-credentials") == "true"
+
+
+def test_admin_cross_origin_cookie_attributes_and_authenticated_requests():
+    vercel_origin = "https://prernova.vercel.app"
+    cross_origin_headers = {
+        "Origin": vercel_origin,
+        "X-Forwarded-Proto": "https",
+    }
+
+    https_client = TestClient(app, base_url="https://testserver")
+
+    # Unauthenticated request must remain protected
+    unauth = https_client.get("/api/admin/conversations", headers=cross_origin_headers)
+    assert unauth.status_code == 401
+
+    # Login over HTTPS / cross-origin Vercel origin
+    login_res = https_client.post(
+        "/admin/login",
+        json={"password": settings.admin_password},
+        headers=cross_origin_headers,
+    )
+    assert login_res.status_code == 200
+    assert login_res.json()["authenticated"] is True
+    assert login_res.headers.get("access-control-allow-origin") == vercel_origin
+    assert login_res.headers.get("access-control-allow-credentials") == "true"
+
+    set_cookie_header = login_res.headers.get("set-cookie", "")
+    set_cookie_lower = set_cookie_header.lower()
+    assert f"{ADMIN_COOKIE_NAME}=" in set_cookie_header
+    assert "httponly" in set_cookie_lower
+    assert "secure" in set_cookie_lower
+    assert "samesite=none" in set_cookie_lower
+    assert "path=/" in set_cookie_lower
+
+    # Browser-like automatic cookie persistence across subsequent requests
+    me_res = https_client.get("/admin/me", headers=cross_origin_headers)
+    assert me_res.status_code == 200
+    assert me_res.json()["authenticated"] is True
+
+    conv_list = https_client.get("/api/admin/conversations", headers=cross_origin_headers)
+    assert conv_list.status_code == 200
+    assert isinstance(conv_list.json(), list)
+
+    db = get_supabase_client()
+    cid = str(uuid4())
+    try:
+        https_client.post(
+            "/api/chat",
+            json={"message": "Q1", "conversation_id": cid, "name": "CrossOriginVisitor"},
+            headers=cross_origin_headers,
+        )
+        history_res = https_client.get(
+            f"/api/admin/conversations/{cid}",
+            headers=cross_origin_headers,
+        )
+        assert history_res.status_code == 200
+        assert history_res.json()["conversation_id"] == cid
+        assert len(history_res.json()["messages"]) >= 1
+    finally:
+        db.table("messages").delete().eq("conversation_id", cid).execute()
+
+    # Logout clears cookie with matching cross-origin attributes
+    logout_res = https_client.post("/admin/logout", headers=cross_origin_headers)
+    assert logout_res.status_code == 200
+    assert logout_res.json()["authenticated"] is False
+    logout_cookie_lower = logout_res.headers.get("set-cookie", "").lower()
+    assert f"{ADMIN_COOKIE_NAME}=" in logout_cookie_lower
+    assert "httponly" in logout_cookie_lower
+    assert "secure" in logout_cookie_lower
+    assert "samesite=none" in logout_cookie_lower
+    assert "path=/" in logout_cookie_lower
+
+    # Protected route rejects requests after logout
+    after_logout = https_client.get("/api/admin/conversations", headers=cross_origin_headers)
+    assert after_logout.status_code == 401

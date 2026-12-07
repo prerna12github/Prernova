@@ -52,8 +52,23 @@ class Settings:
         if not session_secret:
             session_secret = f"avatar::{admin_password}"
 
-        cookie_secure_val = os.getenv("COOKIE_SECURE", "0").strip().lower()
-        cookie_secure = cookie_secure_val in ("1", "true", "yes")
+        cookie_secure_env = os.getenv("COOKIE_SECURE")
+        if cookie_secure_env is not None and cookie_secure_env.strip() != "":
+            cookie_secure = cookie_secure_env.strip().lower() in ("1", "true", "yes")
+        else:
+            env_name = (
+                os.getenv("ENVIRONMENT")
+                or os.getenv("ENV")
+                or os.getenv("APP_ENV")
+                or os.getenv("FASTAPI_ENV")
+                or ""
+            ).strip().lower()
+            is_production = (
+                env_name in ("production", "prod")
+                or bool(os.getenv("FLY_APP_NAME"))
+                or bool(os.getenv("FASTAPI_CLOUD"))
+            )
+            cookie_secure = is_production
 
         return cls(
             owner_name=os.getenv("OWNER_NAME", "Prerna Kumari Sharma"),

@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 import secrets
 from typing import AsyncGenerator
@@ -71,6 +72,29 @@ admin_serializer = URLSafeTimedSerializer(
 VISITOR_COOKIE_NAME = "conversation_id"
 VISITOR_COOKIE_MAX_AGE = 60 * 60 * 24 * 365  # 1 year
 
+DEFAULT_ALLOWED_ORIGINS = [
+    "https://prernova.vercel.app",
+    "https://www.prernabuilds.me",
+    "https://prernabuilds.me",
+    "https://prernova.fastapicloud.dev",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:4173",
+    "http://127.0.0.1:4173",
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "http://localhost:8000",
+    "http://127.0.0.1:8000",
+]
+
+_extra_cors_origins = [
+    origin.strip().rstrip("/")
+    for origin in os.getenv("CORS_ORIGINS", "").split(",")
+    if origin.strip()
+]
+ALLOWED_ORIGINS = list(dict.fromkeys([*DEFAULT_ALLOWED_ORIGINS, *_extra_cors_origins]))
+ALLOWED_ORIGIN_REGEX = r"^https://prernova(-[a-zA-Z0-9-]+)?\.vercel\.app$"
+
 
 app = FastAPI(
     title="Prernova API",
@@ -81,11 +105,27 @@ app = FastAPI(
 # CORS setup
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=ALLOWED_ORIGINS,
+    allow_origin_regex=ALLOWED_ORIGIN_REGEX,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+def should_use_secure_cookie(request: Request) -> bool:
+    """Use Secure + SameSite=None cookies in production or over HTTPS/cross-origin."""
+    if settings.cookie_secure:
+        return True
+    if request.url.scheme == "https":
+        return True
+    forwarded_proto = request.headers.get("x-forwarded-proto", "")
+    if forwarded_proto.split(",")[0].strip().lower() == "https":
+        return True
+    origin = request.headers.get("origin", "").strip().lower()
+    if origin.startswith("https://"):
+        return True
+    return False
 
 
 # --- Request Models ---
@@ -377,7 +417,7 @@ async def chat_endpoint(request: Request, payload: ChatRequest):
 # --- Admin Endpoints ---
 
 @app.post("/admin/login")
-def admin_login(payload: LoginRequest, response: Response):
+def admin_login(payload: LoginRequest, request: Request, response: Response):
     """Authenticate admin and issue signed session cookie."""
     if not settings.admin_password:
         raise HTTPException(
@@ -392,24 +432,29 @@ def admin_login(payload: LoginRequest, response: Response):
         )
 
     token = admin_serializer.dumps({"role": "admin"})
+    is_secure = should_use_secure_cookie(request)
     response.set_cookie(
         key=ADMIN_COOKIE_NAME,
         value=token,
         max_age=ADMIN_SESSION_MAX_AGE,
         httponly=True,
-        samesite="lax",
-        secure=settings.cookie_secure,
+        samesite="none" if is_secure else "lax",
+        secure=is_secure,
         path="/",
     )
     return {"authenticated": True, "owner_name": settings.owner_name}
 
 
 @app.post("/admin/logout")
-def admin_logout(response: Response):
+def admin_logout(request: Request, response: Response):
     """Log out admin by clearing the session cookie."""
+    is_secure = should_use_secure_cookie(request)
     response.delete_cookie(
         key=ADMIN_COOKIE_NAME,
         path="/",
+        httponly=True,
+        secure=is_secure,
+        samesite="none" if is_secure else "lax",
     )
     return {"authenticated": False}
 

@@ -22,3 +22,28 @@ def test_settings_from_env_defaults(monkeypatch):
     loaded = Settings.from_env()
     assert loaded.groq_api_key == "test-groq-key"
     assert loaded.model == "openai/gpt-oss-20b"
+
+
+def test_cookie_secure_env_and_production_defaults(monkeypatch):
+    monkeypatch.setenv("OWNER_NAME", "Prerna Kumari Sharma")
+    monkeypatch.setenv("GROQ_API_KEY", "test-groq-key")
+    monkeypatch.setenv("SUPABASE_URL", "https://example.supabase.co")
+    monkeypatch.setenv("SUPABASE_KEY", "sb_secret_test")
+
+    for var in ("COOKIE_SECURE", "ENVIRONMENT", "ENV", "APP_ENV", "FASTAPI_ENV", "FLY_APP_NAME", "FASTAPI_CLOUD"):
+        monkeypatch.delenv(var, raising=False)
+
+    # Local dev default when unset
+    assert Settings.from_env().cookie_secure is False
+
+    # Production environment indicator enables secure cookies automatically
+    monkeypatch.setenv("ENVIRONMENT", "production")
+    assert Settings.from_env().cookie_secure is True
+
+    # Explicit COOKIE_SECURE overrides environment inference
+    monkeypatch.setenv("COOKIE_SECURE", "0")
+    assert Settings.from_env().cookie_secure is False
+
+    monkeypatch.delenv("ENVIRONMENT", raising=False)
+    monkeypatch.setenv("COOKIE_SECURE", "1")
+    assert Settings.from_env().cookie_secure is True

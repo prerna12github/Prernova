@@ -12,13 +12,13 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 load_dotenv(PROJECT_ROOT / ".env", override=False)
 
 
-GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
+GROQ_BASE_URL = "https://api.groq.com/openai/v1"
 
 
 @dataclass(frozen=True)
 class Settings:
     owner_name: str
-    gemini_api_key: str
+    groq_api_key: str
     model: str
     supabase_url: str
     supabase_key: str
@@ -32,7 +32,7 @@ class Settings:
     def from_env(cls):
         required = [
             "OWNER_NAME",
-            "GEMINI_API_KEY",
+            "GROQ_API_KEY",
             "SUPABASE_URL",
             "SUPABASE_KEY",
         ]
@@ -57,8 +57,8 @@ class Settings:
 
         return cls(
             owner_name=os.getenv("OWNER_NAME", "Prerna Kumari Sharma"),
-            gemini_api_key=os.getenv("GEMINI_API_KEY", ""),
-            model=os.getenv("MODEL", "gemini-3.1-flash-lite"),
+            groq_api_key=os.getenv("GROQ_API_KEY", ""),
+            model=os.getenv("MODEL", "openai/gpt-oss-20b"),
             supabase_url=os.getenv("SUPABASE_URL", ""),
             supabase_key=os.getenv("SUPABASE_KEY", ""),
             admin_password=admin_password,

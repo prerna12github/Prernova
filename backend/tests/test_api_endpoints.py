@@ -21,7 +21,7 @@ def test_get_config():
     assert res.status_code == 200
     data = res.json()
     assert data["owner_name"] == "Prerna Kumari Sharma"
-    assert data["model"] == "gemini-3.1-flash-lite"
+    assert data["model"] == "openai/gpt-oss-20b"
 
 
 def test_reset_conversation():
@@ -82,7 +82,7 @@ def test_message_clamping():
             "/api/chat",
             json={"message": long_message, "conversation_id": cid},
         )
-        # Even if Gemini responds or streams, the stored visitor message must be clamped
+        # Even if Groq responds or streams, the stored visitor message must be clamped
         history_res = client.get(f"/api/conversations/{cid}")
         data = history_res.json()
         assert len(data["messages"]) >= 1

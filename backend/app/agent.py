@@ -18,7 +18,7 @@ from agents import (
 from openai import AsyncOpenAI
 from openai.types.responses import ResponseTextDeltaEvent
 
-from app.config import settings, GEMINI_BASE_URL
+from app.config import settings, GROQ_BASE_URL
 from app.knowledge import (
     load_knowledge,
     get_faq,
@@ -34,15 +34,15 @@ from app.prompts import (
 set_tracing_disabled(True)
 
 
-# Gemini API client via OpenAI-compatible endpoint.
-gemini_client = AsyncOpenAI(
-    api_key=settings.gemini_api_key,
-    base_url=GEMINI_BASE_URL,
+# Groq API client via OpenAI-compatible endpoint.
+groq_client = AsyncOpenAI(
+    api_key=settings.groq_api_key,
+    base_url=GROQ_BASE_URL,
 )
 
-gemini_model = OpenAIChatCompletionsModel(
+groq_model = OpenAIChatCompletionsModel(
     model=settings.model,
-    openai_client=gemini_client,
+    openai_client=groq_client,
 )
 
 
@@ -139,7 +139,7 @@ def create_agent() -> Agent:
     return Agent(
         name="Prernova",
         instructions=instructions,
-        model=gemini_model,
+        model=groq_model,
         tools=[faq_tool, push_tool],
     )
 

@@ -303,7 +303,7 @@ async def chat_endpoint(request: Request, payload: ChatRequest):
         )
         return resp
 
-    # 6. Stream Gemini agent response
+    # 6. Stream Groq agent response
     db_history_started = time.perf_counter()
     existing_messages = get_messages(cid)
     logger.info(

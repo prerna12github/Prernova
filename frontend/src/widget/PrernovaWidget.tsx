@@ -146,6 +146,7 @@ export const PrernovaWidget: React.FC<PrernovaWidgetProps> = ({
     const botMsgId = `msg_${Date.now()}_a`;
     let accumulatedContent = "";
     let messageInserted = false;
+    let receivedInstant = false;
 
     await streamChatMessage({
       apiBaseUrl,
@@ -158,6 +159,7 @@ export const PrernovaWidget: React.FC<PrernovaWidgetProps> = ({
           setStatusText(status);
         },
         onDelta: (delta) => {
+          if (receivedInstant) return;
           accumulatedContent += delta;
           setRobotState("responding");
 
@@ -184,6 +186,7 @@ export const PrernovaWidget: React.FC<PrernovaWidgetProps> = ({
             setConversationId(instantData.conversation_id);
             setStoredConversationId(instantData.conversation_id);
           }
+          receivedInstant = true;
           accumulatedContent = instantData.content;
           setRobotState("responding");
 

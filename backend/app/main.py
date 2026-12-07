@@ -323,7 +323,6 @@ async def chat_endpoint(request: Request, payload: ChatRequest):
         async def instant_generator() -> AsyncGenerator[str, None]:
             # Yield instant tag event followed by complete done event
             yield f"event: instant\ndata: {json.dumps({'content': instant_answer, 'faq': faq_num, 'conversation_id': cid})}\n\n"
-            yield f"event: delta\ndata: {json.dumps(instant_answer)}\n\n"
             yield f"event: done\ndata: {json.dumps({'content': instant_answer, 'needs_attention': False, 'tool_calls': [], 'conversation_id': cid})}\n\n"
 
         resp = StreamingResponse(

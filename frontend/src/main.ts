@@ -340,6 +340,7 @@ async function submitMessage(overrideText?: string): Promise<void> {
 
   abortController = new AbortController();
   let accumulatedContent = "";
+  let receivedInstant = false;
 
   try {
     await streamChatMessage(
@@ -358,6 +359,7 @@ async function submitMessage(overrideText?: string): Promise<void> {
           if (data.conversation_id) {
             persistConversationId(data.conversation_id);
           }
+          receivedInstant = true;
           streamElements.instantTag.style.display = "inline-flex";
           streamElements.instantTag.textContent = `instant · Q${data.faq}`;
           setRobotState(streamElements.robotEl, "responding");
@@ -367,6 +369,7 @@ async function submitMessage(overrideText?: string): Promise<void> {
           scrollToBottom();
         },
         onDelta: (delta: string) => {
+          if (receivedInstant) return;
           if (accumulatedContent === "") {
             // Remove typing indicator on first delta and transition state
             setRobotState(streamElements.robotEl, "responding");

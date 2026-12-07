@@ -14,6 +14,7 @@ from app.main import (
 )
 from app.config import settings
 from app.database import get_supabase_client
+from app.knowledge import get_instant_answer
 
 
 client = TestClient(app)
@@ -97,6 +98,44 @@ def test_instant_faq_chat_and_history():
         assert data["messages"][1]["role"] == "avatar"
         assert "62" in data["messages"][1]["content"]
 
+    finally:
+        db.table("messages").delete().eq("conversation_id", cid).execute()
+
+
+def test_instant_faq_sse_emits_answer_once_without_duplicate_delta():
+    db = get_supabase_client()
+    cid = str(uuid4())
+    expected_answer = get_instant_answer("Q7")
+    assert expected_answer is not None
+
+    try:
+        res = client.post(
+            "/api/chat",
+            json={"message": "Q7", "conversation_id": cid},
+        )
+        assert res.status_code == 200
+        events = _parse_sse_events(res.text)
+        event_names = [evt for evt, _ in events]
+
+        # Instant FAQ stream must emit instant and done, without a duplicate delta payload
+        assert event_names == ["instant", "done"]
+
+        instant_payload = events[0][1]
+        done_payload = events[1][1]
+        assert isinstance(instant_payload, dict)
+        assert isinstance(done_payload, dict)
+        assert instant_payload["faq"] == 7
+        assert instant_payload["content"] == expected_answer
+        assert done_payload["content"] == expected_answer
+
+        # Stored avatar message must contain the formatted FAQ answer exactly once
+        history_res = client.get(f"/api/conversations/{cid}")
+        assert history_res.status_code == 200
+        messages = history_res.json()["messages"]
+        assert len(messages) == 2
+        assert messages[1]["role"] == "avatar"
+        assert messages[1]["content"] == expected_answer
+        assert messages[1]["content"].count(expected_answer) == 1
     finally:
         db.table("messages").delete().eq("conversation_id", cid).execute()
 
